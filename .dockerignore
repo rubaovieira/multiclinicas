@@ -1,7 +1,69 @@
+# Git
 .git
+.gitignore
+.gitattributes
+
+# Dependencies
 node_modules
+vendor
+
+# Environment files
 .env
-storage/logs
-storage/framework/cache
-storage/framework/sessions
-storage/framework/views
+.env.*
+!.env.example
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Storage (será criado em runtime)
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/app/*
+!storage/app/public
+!storage/app/.gitignore
+
+# Bootstrap cache
+bootstrap/cache/*
+!bootstrap/cache/.gitignore
+
+# Testing
+.phpunit.result.cache
+tests/
+phpunit.xml
+.env.testing
+
+# Documentation
+README.md
+*.md
+!.env.example
+
+# Build artifacts
+public/hot
+public/storage
+
+# NPM/Yarn
+npm-debug.log
+yarn-error.log
+.npm
+.yarn
+
+# Docker
+docker-compose.yml
+docker-compose.*.yml
+Dockerfile.dev
+
+# Misc
+.editorconfig
+.php_cs
+.php_cs.cache
+.styleci.yml

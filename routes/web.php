@@ -1,11 +1,37 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Dashboard\DashboardController;
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\Admin\AppointmentController as AdminAppointmentController;
 use App\Http\Controllers\Client\AppointmentController as ClientAppointmentController;
 use App\Http\Controllers\ReceitaController;
+
+/**
+ * Health Check Endpoint - Para monitoramento de deploy
+ */
+Route::get('/health', function () {
+    try {
+        // Verifica conexão com banco de dados
+        DB::connection()->getPdo();
+
+        return response()->json([
+            'status' => 'healthy',
+            'database' => 'connected',
+            'timestamp' => now()->toIso8601String(),
+            'app' => config('app.name'),
+            'env' => config('app.env'),
+        ], 200);
+    } catch (\Exception $e) {
+        return response()->json([
+            'status' => 'unhealthy',
+            'database' => 'disconnected',
+            'error' => $e->getMessage(),
+            'timestamp' => now()->toIso8601String(),
+        ], 503);
+    }
+})->name('health');
 
 /**
  * Includes das rotas modulares
